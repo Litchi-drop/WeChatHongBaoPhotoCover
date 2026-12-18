@@ -1,0 +1,26 @@
+name: Wrong verdict
+description: A cover passed that should have failed, or the other way around
+title: "[verdict] "
+labels: ["verdict"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Explain the expected result. Include the JSON from 导出报告 or the CLI after removing local paths from `hard.path`.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, browser or Python, and operating system
+      placeholder: hongbao-cover 0.4.0, spec 2.2, offline HTML, Edge, Windows
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: The image
+      description: A synthetic image that reproduces the issue is ideal. Only attach files you may share publicly.
+    validations:
+      required: false

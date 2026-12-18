@@ -1,0 +1,4 @@
+# Runtime dependencies, mirrored in pyproject.toml.
+pillow>=10
+numpy>=1.24
+pyyaml>=6

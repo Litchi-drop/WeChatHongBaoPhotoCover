@@ -1,0 +1,104 @@
+# Machine-readable safe zone for a WeChat red-packet cover.
+# This file is the only place these numbers live. Do not copy them into code.
+#
+# Measured on a real open-packet screen, then tightened after false passes/fails
+# on sample covers in November 2026. Heuristic. Not a WeChat specification.
+# Passing this check does not mean the cover will pass platform review.
+
+version: "2.2"
+canvas:
+  width: 957
+  height: 1278
+  max_bytes: 500000
+  aspect_tolerance: 0.03
+  # Upload file is JPEG. Color profiles are not rewritten; see docs/spec.md.
+
+horizontal:
+  safe_left: 0.12
+  safe_right: 0.88
+
+anchor_y: 0.61
+
+# Pixel boundaries use int(height * fraction) or int(width * fraction).
+# Do not switch to round() without new fixtures.
+analysis:
+  rows: 20
+  cols: 12
+  blur_radius: 16
+  focal_cell_threshold: 12.0
+  zone_focal_threshold: 8.0
+  safe_y_tolerance: 0.02
+  subgrid_rows: 4
+  subgrid_cols: 6
+  centroid_lo: 0.50
+  centroid_hi: 0.72
+
+zones:
+  - id: crop_top
+    name_zh: "顶部裁切盲区"
+    name_en: "detail-page crop"
+    y0: 0.00
+    y1: 0.20
+    forbidden: true
+    note: "Detail page crops this band. Pattern may extend. No subject, no text."
+  - id: ui_occlusion
+    name_zh: "头像昵称祝福语遮挡"
+    name_en: "avatar, name, greeting"
+    y0: 0.20
+    y1: 0.43
+    forbidden: true
+    note: "Nickname sits near 24% and the greeting near 33.5%. Pattern may extend if it stays low-contrast."
+  - id: transition
+    name_zh: "过渡带"
+    name_en: "transition"
+    y0: 0.43
+    y1: 0.45
+    forbidden: false
+    note: "Background only. Not a hard fail by itself."
+  - id: safe
+    name_zh: "核心视觉安全区"
+    name_en: "core safe zone"
+    y0: 0.45
+    y1: 0.78
+    forbidden: false
+    note: "Subject and in-image text belong here, inside the horizontal margins."
+  - id: buffer
+    name_zh: "底部呼吸缓冲"
+    name_en: "bottom buffer"
+    y0: 0.78
+    y1: 0.85
+    forbidden: false
+    note: "Background, pattern, or a minor ornament. Not the main subject."
+  - id: open_arc
+    name_zh: "開按钮与弧线裁切"
+    name_en: "Open button and lid arc"
+    y0: 0.85
+    y1: 1.00
+    forbidden: true
+    note: "Covered by the lid arc and the Open button. Pattern may extend. No subject, no text."
+
+# Drawn schematic, not a screenshot. Button top is 1225-140=1085,
+# one pixel above int(1278*0.85)=1086.
+preview:
+  sheet_card_height: 1500
+  sheet_pad: 36
+  nickname_y: 0.24
+  greeting_y: 0.335
+  greeting_color: "#F8E0B4"
+  open_button:
+    center_y: 1225
+    radius: 140
+    gold: "#E8CC95"
+  lid_color: "#EB5C44"
+  default_greeting_zh: "恭喜发财，大吉大利"
+
+watermark:
+  default_text: "PREVIEW ONLY"
+  angle: 45
+  levels:
+    light: {opacity: 0.16, row_gap: 3.6, size_div: 15}
+    medium: {opacity: 0.28, row_gap: 2.6, size_div: 12}
+    heavy: {opacity: 0.42, row_gap: 1.9, size_div: 10}
+  styles:
+    white: {color: [255, 255, 255], boost: 0.0}
+    gold: {color: [232, 204, 149], boost: 0.06}

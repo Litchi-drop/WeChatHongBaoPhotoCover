@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>红包封面 Lab · 微信红包封面校验</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="server.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <noscript>请用支持 JavaScript 的浏览器打开此文件。请勿在文件预览窗口中运行。</noscript>
+    <header>
+      <div class="shell top">
+        <div class="brand">
+          <img src="mark.svg" alt="" />
+          红包封面
+          <span>Lab</span>
+        </div>
+        <nav aria-label="工具">
+          <button id="mode-qc" aria-pressed="true" data-icon="scan">封面校验</button>
+          <button id="mode-wm" aria-pressed="false" data-icon="stamp">水印工具</button>
+          <button id="guide" data-icon="book">规格指南</button>
+        </nav>
+        <div class="top-actions">
+          <span class="privacy" title="图片仅在当前电脑处理，不会发送至云端">
+            <i data-icon="shield"></i>
+            本地处理
+          </span>
+          <button
+            class="square"
+            id="theme"
+            title="切换深色模式"
+            aria-label="切换深色模式"
+            data-icon="moon"
+          ></button>
+          <button class="primary import" data-icon="upload" title="选择图片，也可以拖放或粘贴图片">
+            导入封面
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <section id="workspace" class="box" aria-label="封面预览">
+        <div class="tools">
+          <div class="file-wrap">
+            <button id="choose" aria-expanded="false" aria-controls="files" title="切换示例或导入封面">
+              <img id="thumb" alt="" />
+              <b id="filename">双鲤迎福.jpg</b>
+              <span class="tag" id="demo">示例</span>
+              <i data-icon="down"></i>
+            </button>
+            <div id="files" class="popover" hidden>
+              <p>内置示例</p>
+              <button data-example="koi.jpg">
+                <img src="koi.jpg" alt="" />
+                双鲤迎福
+                <span>安全构图</span>
+              </button>
+              <button data-example="koi-wide.jpg">
+                <img src="koi-wide.jpg" alt="" />
+                双鲤迎福 · 满幅
+                <span>边距不足</span>
+              </button>
+              <button class="import" data-icon="plus">从电脑选择</button>
+            </div>
+          </div>
+          <div class="segments" id="views" aria-label="预览模式">
+            <button data-view="dual" data-icon="columns" aria-pressed="true">对照</button>
+            <button data-view="zone" aria-pressed="false">安全区</button>
+            <button data-view="phone" aria-pressed="false">拆红包</button>
+            <button data-view="raw" aria-pressed="false">原图</button>
+          </div>
+          <div id="compare" hidden>
+            <button id="hold" class="secondary" data-icon="compare">按住查看原图</button>
+          </div>
+        </div>
+        <div class="canvas" id="drop" data-view="dual">
+          <div id="scene">
+            <figure class="analysis">
+              <div id="paper" class="paper">
+                <img class="art" id="source" alt="封面在目标画布中的预览" draggable="false" />
+                <div id="overlay">
+                  <div id="crop" class="shade stripe">
+                    <span>
+                      <i data-icon="crop"></i>
+                      顶部裁切区
+                    </span>
+                  </div>
+                  <div id="avatar" class="shade">
+                    <span>
+                      <i data-icon="user"></i>
+                      头像与祝福语遮挡区
+                    </span>
+                  </div>
+                  <div id="lid" class="shade stripe">
+                    <span>
+                      <i data-icon="arc"></i>
+                      底部遮挡区
+                    </span>
+                  </div>
+                  <div id="margin-left" class="violation"></div>
+                  <div id="margin-right" class="violation"></div>
+                  <div id="safe">
+                    <span>主体安全区</span>
+                    <b></b>
+                    <b></b>
+                    <b></b>
+                    <b></b>
+                  </div>
+                  <div id="subject" hidden></div>
+                  <div id="crosshair"></div>
+                </div>
+                <div class="ruler" id="ruler"></div>
+              </div>
+              <figcaption>
+                <i data-icon="scan"></i>
+                安全区分析
+              </figcaption>
+            </figure>
+            <figure class="simulation">
+              <div class="device">
+                <div class="screen">
+                  <div class="osbar">
+                    <b>9:41</b>
+                    <span></span>
+                    <svg viewBox="0 0 64 14" fill="currentColor" aria-hidden="true">
+                      <path d="M0 9h3v4H0zm5-3h3v7H5zm5-3h3v10h-3zm5-2h3v12h-3z" />
+                      <path
+                        d="M22 5Q30-2 38 5M25 8Q30 3 35 8M28 11Q30 9 32 11"
+                        stroke="currentColor"
+                        fill="none"
+                        stroke-width="2.4"
+                      />
+                      <rect x="42" y="2" width="19" height="10" rx="2" fill="none" stroke="currentColor" />
+                      <rect x="43.5" y="3.5" width="16" height="7" rx="1" />
+                      <path d="M62 5v4h1V5z" />
+                    </svg>
+                  </div>
+                  <div class="chatback" aria-hidden="true">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                  </div>
+                  <div class="packet">
+                    <div class="face">
+                      <img class="art" id="phone-art" alt="" draggable="false" />
+                      <div class="nick">
+                        <i class="portrait"></i>
+                        <span>小满 发的红包</span>
+                      </div>
+                      <div class="wish"></div>
+                      <button id="coin" title="点击模拟拆开红包" aria-label="模拟拆开红包">開</button>
+                    </div>
+                  </div>
+                  <div class="opened" hidden>
+                    <div class="cut"><img class="art" id="detail-art" alt="" /></div>
+                    <div class="portrait"></div>
+                    <b>小满的红包</b>
+                    <span class="wish"></span>
+                    <strong>
+                      8.88
+                      <small>元</small>
+                    </strong>
+                    <p>详情页效果示意</p>
+                  </div>
+                  <button
+                    id="replay"
+                    title="预览红包详情页"
+                    aria-label="预览红包详情页"
+                    data-icon="arrow"
+                  ></button>
+                  <div class="homebar"></div>
+                </div>
+              </div>
+              <figcaption>
+                <button id="greeting-edit" title="自定义祝福语">
+                  <i data-icon="mobile"></i>
+                  <span>拆红包预览</span>
+                  <i data-icon="pen"></i>
+                </button>
+              </figcaption>
+            </figure>
+            <figure class="original">
+              <img id="raw" alt="封面原图" draggable="false" />
+              <figcaption>原图</figcaption>
+            </figure>
+            <figure class="watermarked">
+              <img id="result" alt="水印预览" draggable="false" />
+              <figcaption>水印预览</figcaption>
+            </figure>
+          </div>
+          <div id="busy" class="busy" role="status" hidden>
+            <span></span>
+            正在检测…
+          </div>
+        </div>
+        <div class="under">
+          <div id="layers">
+            <label>
+              <input type="checkbox" id="show-safe" checked />
+              安全区
+            </label>
+            <label>
+              <input type="checkbox" id="show-mask" checked />
+              遮挡区
+            </label>
+            <label>
+              <input type="checkbox" id="show-box" />
+              主体边界
+            </label>
+          </div>
+          <div id="info" hidden></div>
+          <div class="zoom">
+            <button class="square" data-icon="minus" id="less" title="缩小" aria-label="缩小"></button>
+            <button id="scale" title="还原比例">100%</button>
+            <button class="square" data-icon="plus" id="more" title="放大" aria-label="放大"></button>
+            <span></span>
+            <button
+              class="square"
+              id="expand"
+              data-icon="expand"
+              title="全屏预览"
+              aria-label="全屏预览"
+            ></button>
+          </div>
+        </div>
+      </section>
+      <aside class="box" id="report">
+        <div class="heading">
+          <h1>检测报告</h1>
+          <button class="quiet" id="json" title="下载 JSON 检测数据" data-icon="file">导出报告</button>
+        </div>
+        <div class="verdict" aria-live="polite">
+          <div class="seal" data-icon="tick"></div>
+          <div>
+            <strong id="verdict">正在检测</strong>
+            <p id="summary">读取封面信息</p>
+          </div>
+          <svg class="cloud" viewBox="0 0 160 90" fill="none" stroke="currentColor" aria-hidden="true">
+            <defs>
+              <pattern id="wave" width="52" height="28" patternUnits="userSpaceOnUse">
+                <path
+                  d="M0 28Q26 -12 52 28M4 28Q26 -5 48 28M9 28Q26 3 43 28M14 28Q26 11 38 28M19 28Q26 19 33 28M0 8Q14 10 26 28Q38 10 52 8M0 12Q12 14 22 28M0 16Q10 18 17 28M0 20Q8 22 12 28M52 12Q40 14 30 28M52 16Q42 18 35 28M52 20Q44 22 40 28"
+                />
+              </pattern>
+            </defs>
+            <rect width="160" height="90" fill="url(#wave)" />
+          </svg>
+        </div>
+        <div class="group">
+          <h2>文件规格</h2>
+          <div id="specs"></div>
+        </div>
+        <div class="group">
+          <h2>构图分析</h2>
+          <div id="checks"></div>
+          <div class="centroid" tabindex="0" title="查看视觉重心在画布上的位置">
+            <div class="row">
+              <i data-icon="target"></i>
+              视觉重心
+              <strong id="pos"></strong>
+            </div>
+            <div class="track">
+              <span id="ideal"></span>
+              <b id="anchor"></b>
+              <i id="dot"></i>
+            </div>
+            <div class="ticks">
+              <span>0%</span>
+              <span id="reference"></span>
+              <span>100%</span>
+            </div>
+          </div>
+        </div>
+        <p id="note" hidden></p>
+        <div class="actions">
+          <button class="primary" data-icon="download" id="export">导出封面</button>
+          <button class="secondary" data-icon="picture" id="proof">保存质检图</button>
+        </div>
+      </aside>
+      <aside class="box" id="wm" hidden>
+        <div class="heading">
+          <h1>水印设置</h1>
+          <button class="quiet" data-icon="reset" id="reset">重置</button>
+        </div>
+        <form id="wm-form">
+          <label for="wm-text">水印文字</label>
+          <input type="text" maxlength="48" id="wm-text" required placeholder="例如 仅供预览" />
+          <fieldset>
+            <legend>文字颜色</legend>
+            <label>
+              <input type="radio" name="style" value="gold" checked />
+              <span class="gold"></span>
+              香槟金
+            </label>
+            <label>
+              <input type="radio" name="style" value="white" />
+              <span></span>
+              纯白
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>水印强度</legend>
+            <label>
+              <input type="radio" name="level" value="light" />
+              轻柔
+            </label>
+            <label>
+              <input type="radio" name="level" value="medium" checked />
+              标准
+            </label>
+            <label>
+              <input type="radio" name="level" value="heavy" />
+              醒目
+            </label>
+          </fieldset>
+          <p class="muted" id="wm-status" role="status"></p>
+          <button id="save" class="primary" data-icon="download">保存水印图</button>
+        </form>
+        <p class="muted">水印图保留原图尺寸，仅供选片展示。原始文件不受影响。</p>
+      </aside>
+    </main>
+    <footer class="shell">
+      <span>
+        <i data-icon="info"></i>
+        检测结果仅供参考，最终以微信平台审核为准
+      </span>
+      <span id="version"></span>
+    </footer>
+    <input id="file" type="file" hidden accept="image/png,image/jpeg,image/webp,image/bmp" />
+    <div id="drag" hidden>
+      <i data-icon="upload"></i>
+      松开鼠标，导入封面
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="help">
+      <button class="square close" data-icon="x" aria-label="关闭"></button>
+      <h1>封面规格指南</h1>
+      <div id="rules"></div>
+      <h2>快速操作</h2>
+      <p>
+        点击导入、拖入文件或粘贴剪贴板图片进行检测。点击文件名可切换示例。展开报告条目可查看具体标准。悬停在「视觉重心」上，安全区图中会标出测得的位置。
+      </p>
+      <p>
+        使用画布下方的加减号缩放，放大后可拖动查看。电脑上也可按住 Shift
+        滚动鼠标滚轮缩放。点击模拟红包上的「開」预览详情页，点击下方笔形图标修改祝福语。
+      </p>
+      <p class="muted">
+        检测依据像素对比度估算主体。细字可能漏检，明显的渐变也可能被识别为主体。请结合预览复核。
+      </p>
+    </dialog>
+    <dialog id="greet">
+      <button class="square close" data-icon="x" aria-label="关闭"></button>
+      <h1>预览祝福语</h1>
+      <form id="greet-form">
+        <input type="text" maxlength="16" required id="greeting" aria-label="祝福语" />
+        <p class="muted">同步更新拆红包预览和质检图，不写入封面。</p>
+        <button class="primary">应用祝福语</button>
+      </form>
+    </dialog>
+    <dialog id="confirm">
+      <button class="square close" data-icon="x" aria-label="关闭"></button>
+      <h1>导出前复核</h1>
+      <p id="warning"></p>
+      <div class="actions">
+        <button class="secondary close">返回检查</button>
+        <button class="primary" id="anyway">仍然保存</button>
+      </div>
+    </dialog>
+    <noscript>使用校验工具需要启用浏览器 JavaScript。</noscript>
+  </body>
+</html>

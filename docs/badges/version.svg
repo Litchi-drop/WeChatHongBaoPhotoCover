@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="25" viewBox="0 0 148 28" role="img" aria-label="VERSION v0.4.0">
+  <title>VERSION v0.4.0</title>
+  <defs>
+    <linearGradient id="accent" x2="0" y2="1">
+      <stop stop-color="#f17832"/>
+      <stop offset="1" stop-color="#ce4218"/>
+    </linearGradient>
+  </defs>
+  <path fill="#343c49" d="M0 0h86v28H0z"/>
+  <path fill="url(#accent)" d="M86 0h62v28H86z"/>
+  <path d="M2 3h6l6 6-5 5-7-7z M5 6a.8.8 0 1 1 .01 0" transform="translate(8 6)" fill="none" stroke="#fff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="bold" text-anchor="middle">
+    <text x="55.5" y="18" font-size="10.5" letter-spacing=".65">VERSION</text>
+    <text x="117" y="18.5" font-size="12" letter-spacing=".45">v0.4.0</text>
+  </g>
+</svg>

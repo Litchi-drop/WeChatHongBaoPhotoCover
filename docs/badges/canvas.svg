@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="155" height="25" viewBox="0 0 174 28" role="img" aria-label="CANVAS 957 × 1278">
+  <title>CANVAS 957 × 1278</title>
+  <defs>
+    <linearGradient id="accent" x2="0" y2="1">
+      <stop stop-color="#368eee"/>
+      <stop offset="1" stop-color="#2261ca"/>
+    </linearGradient>
+  </defs>
+  <path fill="#343c49" d="M0 0h83v28H0z"/>
+  <path fill="url(#accent)" d="M83 0h91v28H83z"/>
+  <path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4 M5.5 5h5v6h-5z" transform="translate(8 6)" fill="none" stroke="#fff" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="white" font-family="Arial,Helvetica,sans-serif" font-weight="bold" text-anchor="middle">
+    <text x="54" y="18" font-size="10.5" letter-spacing=".65">CANVAS</text>
+    <text x="128.5" y="18.5" font-size="12" letter-spacing=".45">957 × 1278</text>
+  </g>
+</svg>
